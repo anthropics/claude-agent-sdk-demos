@@ -18,9 +18,6 @@ Demonstrations of working with spreadsheets and Excel files using Claude.
 ### 👋 [Hello World](./hello-world)
 A simple getting-started example to help you understand the basics of the Claude Agent SDK.
 
-### 🔄 [Hello World V2](./hello-world-v2)
-Examples for the V2 Session API (`unstable_v2_*`): separate `send()`/`stream()` instead of a single `query()` generator, with multi-turn conversation and session persistence patterns.
-
 ### 🔬 [Research Agent](./research-agent)
 A multi-agent research system that coordinates specialized subagents to research topics and generate comprehensive reports:
 - Breaks research requests into subtopics
