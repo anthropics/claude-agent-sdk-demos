@@ -79,12 +79,17 @@ The system tracks all tool calls using SDK hooks.
 
 ### How It Works
 
-Hooks intercept every tool call before and after execution:
+Register the tracker's callbacks through `ClaudeAgentOptions.hooks`.
+`PreToolUse` runs before execution; `PostToolUse` runs after a successful tool call:
 
 ```python
-hooks = Hooks(
-    pre_tool_use=[tracker.pre_tool_use_hook],
-    post_tool_use=[tracker.post_tool_use_hook]
+from claude_agent_sdk import ClaudeAgentOptions, HookMatcher
+
+options = ClaudeAgentOptions(
+    hooks={
+        "PreToolUse": [HookMatcher(hooks=[tracker.pre_tool_use_hook])],
+        "PostToolUse": [HookMatcher(hooks=[tracker.post_tool_use_hook])],
+    }
 )
 ```
 
