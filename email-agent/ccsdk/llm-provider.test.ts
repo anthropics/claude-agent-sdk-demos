@@ -1,4 +1,5 @@
 import {
+  createLlmClient,
   MINIMAX_ENDPOINTS,
   MINIMAX_MODELS,
   resolveLlmClientConfig
@@ -19,8 +20,8 @@ describe("resolveLlmClientConfig", () => {
     expect(resolveLlmClientConfig("custom-model", {}).model).toBe("custom-model");
   });
 
-  it("recommends only Flash and M3, with Flash first", () => {
-    expect(MINIMAX_MODELS).toEqual(["MiniMax-M3.1-Flash", "MiniMax-M3"]);
+  it("recommends M4 alongside the existing models, with Flash first", () => {
+    expect(MINIMAX_MODELS).toEqual(["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]);
   });
 
   it.each([undefined, "", "haiku", "sonnet", "opus"])(
@@ -45,7 +46,7 @@ describe("resolveLlmClientConfig", () => {
     });
   });
 
-  it.each(["MiniMax-M3.1-Flash", "MiniMax-M3", "MiniMax-M2.7", "custom-model"])(
+  it.each(["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "custom-model"])(
     "preserves configured and per-call model ID %s",
     (model) => {
       const environment = { ...minimaxEnvironment, MINIMAX_MODEL: model };
@@ -88,5 +89,24 @@ describe("resolveLlmClientConfig", () => {
     expect(() => resolveLlmClientConfig(undefined, {
       LLM_PROVIDER: "unsupported"
     })).toThrow("Unsupported LLM_PROVIDER value");
+  });
+});
+
+describe("structured response tool choice", () => {
+  const previousEnvironment = process.env;
+  afterEach(() => { process.env = previousEnvironment; });
+
+  it("uses automatic selection for the MiniMax Messages API", () => {
+    process.env = { ...previousEnvironment, ...minimaxEnvironment };
+    const { responseToolOptions } = createLlmClient("MiniMax-M4");
+    expect(responseToolOptions.tool_choice).toEqual({ type: "auto" });
+    expect(responseToolOptions.system).toContain("respond tool");
+  });
+
+  it("keeps the named response tool on the native Anthropic route", () => {
+    process.env = { ...previousEnvironment, LLM_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "test-key" };
+    expect(createLlmClient("sonnet").responseToolOptions).toEqual({
+      tool_choice: { type: "tool", name: "respond" }
+    });
   });
 });

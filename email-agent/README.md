@@ -61,7 +61,7 @@ MINIMAX_REGION=global_en
 MINIMAX_MODEL=MiniMax-M3.1-Flash
 ```
 
-`MINIMAX_REGION` accepts `global_en` (`https://api.minimax.io/anthropic`) or `cn_zh` (`https://api.minimaxi.com/anthropic`). The recommended models are `MiniMax-M3.1-Flash` (the default) and `MiniMax-M3`. Explicit model IDs in `MINIMAX_MODEL` or a call's `model` option are passed through unchanged, including legacy or custom IDs; availability depends on the API. Existing `opus`, `sonnet`, and `haiku` aliases use the configured MiniMax model when this provider is selected.
+`MINIMAX_REGION` accepts `global_en` (`https://api.minimax.io/anthropic`) or `cn_zh` (`https://api.minimaxi.com/anthropic`). The recommended models are `MiniMax-M3.1-Flash` (the default), `MiniMax-M4` and `MiniMax-M3`. Explicit model IDs in `MINIMAX_MODEL` or a call's `model` option are passed through unchanged, including legacy or custom IDs; availability depends on the API. Existing `opus`, `sonnet`, and `haiku` aliases use the configured MiniMax model when this provider is selected.
 
 These calls omit thinking and effort overrides: Flash uses its API-default adaptive thinking and effort, while M3 keeps its API default. The main interactive agent still uses the Agent SDK and requires its existing credentials.
 

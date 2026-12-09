@@ -311,7 +311,7 @@ export class ListenersManager {
           schema: options.schema
         });
 
-        const { client, model } = createLlmClient(options.model);
+        const { client, model, responseToolOptions } = createLlmClient(options.model);
 
         const response = await client.messages.create({
           model,
@@ -329,7 +329,7 @@ export class ListenersManager {
               input_schema: options.schema
             }
           ],
-          tool_choice: { type: "tool", name: "respond" }
+          ...responseToolOptions
         });
 
         // Extract structured response from tool use

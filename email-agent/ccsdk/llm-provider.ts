@@ -6,7 +6,7 @@ const DEFAULT_MODEL_MAP: Record<string, string> = {
   haiku: "claude-3-5-haiku-20241022"
 };
 
-export const MINIMAX_MODELS = ["MiniMax-M3.1-Flash", "MiniMax-M3"] as const;
+export const MINIMAX_MODELS = ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"] as const;
 
 export const MINIMAX_ENDPOINTS = {
   global_en: "https://api.minimax.io/anthropic",
@@ -72,6 +72,7 @@ export function resolveLlmClientConfig(
 export function createLlmClient(requestedModel?: string): {
   client: Anthropic;
   model: string;
+  responseToolOptions: Pick<Anthropic.MessageCreateParamsNonStreaming, "tool_choice" | "system">;
 } {
   const config = resolveLlmClientConfig(requestedModel);
   return {
@@ -79,6 +80,12 @@ export function createLlmClient(requestedModel?: string): {
       apiKey: config.apiKey,
       baseURL: config.baseURL
     }),
-    model: config.model
+    model: config.model,
+    responseToolOptions: config.baseURL
+      ? {
+          tool_choice: { type: "auto" },
+          system: "Call the respond tool to return the structured result."
+        }
+      : { tool_choice: { type: "tool", name: "respond" } }
   };
 }

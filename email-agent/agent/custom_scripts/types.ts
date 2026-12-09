@@ -70,7 +70,7 @@ export interface SubagentOptions<T = any> {
   };
 
   // Optional alias or explicit model ID; otherwise uses the provider default.
-  model?: "opus" | "sonnet" | "haiku" | "MiniMax-M3.1-Flash" | "MiniMax-M3" | (string & {});
+  model?: "opus" | "sonnet" | "haiku" | "MiniMax-M3.1-Flash" | "MiniMax-M4" | "MiniMax-M3" | (string & {});
 }
 
 /**
