@@ -67,11 +67,11 @@ async function generateResume(personName: string) {
         }
       }
     }
-    if (msg.type === 'result') {
-      if (msg.subtype === 'tool_result') {
-        const resultStr = JSON.stringify(msg.content).slice(0, 200);
-        console.log(`   ↳ Result: ${resultStr}${resultStr.length >= 200 ? '...' : ''}`);
-      }
+    if (msg.type === 'result' && (msg.subtype !== 'success' || msg.is_error)) {
+      const reason = msg.subtype === 'success' ? msg.result : [msg.subtype, ...msg.errors].join('\n');
+      console.error('❌ Resume generation failed.', reason);
+      process.exitCode = 1;
+      return;
     }
   }
 
