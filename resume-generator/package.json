@@ -3,7 +3,8 @@
   "type": "module",
   "description": "Generate professional resumes using Claude Agent SDK with web search",
   "scripts": {
-    "start": "npx tsx resume-generator.ts"
+    "start": "npx tsx resume-generator.ts",
+    "test": "node --test resume-generator.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.1.59",
