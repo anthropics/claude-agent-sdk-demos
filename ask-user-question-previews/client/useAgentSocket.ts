@@ -42,7 +42,10 @@ export function useAgentSocket(url: string) {
           setPending({ id: msg.id, question: msg.question });
         if (msg.type === "text") setLog((l) => [...l, msg.text]);
         if (msg.type === "done") {
-          setLog((l) => [...l, "— done —"]);
+          const text = msg.success === false
+            ? "The agent couldn’t complete this run. Try again."
+            : "— done —";
+          setLog((l) => [...l, text]);
           setBusy(false);
         }
       };
