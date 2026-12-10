@@ -175,7 +175,7 @@ async function runQuery(ws: WebSocket, prompt: string) {
 
       if (msg.type === "result") {
         send(ws, { type: "status", text: "" });
-        send(ws, { type: "done" });
+        send(ws, { type: "done", success: msg.subtype === "success" && !msg.is_error });
       }
     }
   } catch (err) {
