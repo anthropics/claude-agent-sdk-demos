@@ -81,3 +81,6 @@ These are demo applications provided as-is. For issues related to:
 ## License
 
 MIT - This is sample code for demonstration purposes.
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-H1 -->
