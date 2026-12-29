@@ -1,5 +1,5 @@
 node_modules/
 package-lock.json
 *.docx
-agent/custom_scripts/
+agent/
 .claude/settings*
