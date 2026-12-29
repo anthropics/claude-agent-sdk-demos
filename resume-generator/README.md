@@ -24,4 +24,4 @@ npm start "Person Name"
 
 ## Output
 
-The generated resume is saved to `agent/custom_scripts/resume.docx`
+The generated resume is saved to `agent/<Person_Name>/resume.docx` (the folder is the person's name with spaces and symbols replaced by `_`).

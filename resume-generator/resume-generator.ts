@@ -18,8 +18,8 @@ WORKFLOW:
 2. Create a .docx file using the docx library
 
 OUTPUT:
-- Script: agent/custom_scripts/generate_resume.js
-- Resume: agent/custom_scripts/resume.docx
+- Script: agent/{personName}/generate_resume.cjs
+- Resume: agent/{personName}/resume.docx
 
 PAGE FIT (must be exactly 1 page):
 - 0.5 inch margins, Name 24pt, Headers 12pt, Body 10pt
@@ -31,7 +31,8 @@ async function generateResume(personName: string) {
   console.log('='.repeat(50));
 
   // Ensure the output directory exists
-  const outputDir = path.join(process.cwd(), 'agent', 'custom_scripts');
+  const personNameSanitized = personName.replace(/[^\p{L}\p{N}]/gu, '_'); // Sanitize name for folder
+  const outputDir = path.join(process.cwd(), 'agent', personNameSanitized);
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
@@ -48,7 +49,7 @@ async function generateResume(personName: string) {
       model: 'sonnet',
       allowedTools: ['Skill', 'WebSearch', 'WebFetch', 'Bash', 'Write', 'Read', 'Glob'],
       settingSources: ['project'],  // Load skills from .claude/skills/
-      systemPrompt: SYSTEM_PROMPT,
+      systemPrompt: SYSTEM_PROMPT.replaceAll('{personName}', personNameSanitized),
     },
   });
 
@@ -67,16 +68,10 @@ async function generateResume(personName: string) {
         }
       }
     }
-    if (msg.type === 'result') {
-      if (msg.subtype === 'tool_result') {
-        const resultStr = JSON.stringify(msg.content).slice(0, 200);
-        console.log(`   ↳ Result: ${resultStr}${resultStr.length >= 200 ? '...' : ''}`);
-      }
-    }
   }
 
   // Check if resume was created
-  const expectedPath = path.join(process.cwd(), 'agent', 'custom_scripts', 'resume.docx');
+  const expectedPath = path.join(process.cwd(), 'agent', personNameSanitized, 'resume.docx');
   if (fs.existsSync(expectedPath)) {
     console.log('\n' + '='.repeat(50));
     console.log(`📄 Resume saved to: ${expectedPath}`);
